@@ -3,219 +3,399 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CroopyTime — Гриферский сервер Minecraft</title>
+    <title>CroopyTime — Официальный магазин сервера</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        :root {
-            --bg-dark: #0e0e12;
-            --card-bg: #17171f;
-            --accent: #ff6b00;
-            --accent-hover: #ff8800;
-            --text-main: #ffffff;
-            --text-muted: #9a9aa6;
-        }
+        :root { --bg-main: #0f1016; --bg-panel: #181a24; --bg-card: #1f2230; --red-accent: #ff2e51; --red-hover: #ff4766; --green-accent: #84cc16; --text-main: #ffffff; --text-muted: #8e93ab; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
-        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
-        
-        /* Шапка */
-        header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 8%; background: rgba(14, 14, 18, 0.9);
-            border-bottom: 1px solid #24242e; position: sticky; top: 0; z-index: 100;
-        }
-        .logo { font-size: 26px; font-weight: 900; letter-spacing: 1px; }
-        .logo span { color: var(--accent); }
-        nav a { color: var(--text-muted); text-decoration: none; margin-left: 25px; font-weight: 700; transition: 0.3s; }
-        nav a:hover { color: var(--accent); }
-
-        /* Главный экран */
-        .hero {
-            text-align: center; padding: 90px 20px 70px;
-            background: radial-gradient(circle at center, rgba(255, 107, 0, 0.15) 0%, rgba(14, 14, 18, 1) 70%);
-        }
-        .hero h1 { font-size: 48px; font-weight: 900; margin-bottom: 15px; text-transform: uppercase; }
-        .hero h1 span { color: var(--accent); }
-        .hero p { color: var(--text-muted); font-size: 18px; max-width: 600px; margin: 0 auto 35px; }
-        
-        .ip-box {
-            display: inline-flex; align-items: center; gap: 15px;
-            background: var(--card-bg); border: 2px solid var(--accent);
-            padding: 12px 25px; border-radius: 12px; cursor: pointer;
-            box-shadow: 0 0 25px rgba(255, 107, 0, 0.25); transition: 0.3s;
-        }
-        .ip-box:hover { transform: scale(1.03); background: #1f1f29; }
-        .ip-text { font-size: 20px; font-weight: 900; letter-spacing: 1px; }
-        .copy-badge { background: var(--accent); color: #fff; padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; }
-        .online-status { margin-top: 20px; font-size: 15px; color: #4ade80; font-weight: 700; }
-
-        /* Магазин привилегий */
-        .shop { padding: 60px 8%; max-width: 1250px; margin: 0 auto; }
-        .section-title { text-align: center; font-size: 32px; font-weight: 900; margin-bottom: 40px; text-transform: uppercase; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
-        
-        .card {
-            background: var(--card-bg); border: 1px solid #262633; border-radius: 16px;
-            padding: 25px; text-align: center; transition: 0.3s; position: relative; overflow: hidden;
-        }
-        .card:hover { transform: translateY(-7px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(255, 107, 0, 0.15); }
-        .card-badge { position: absolute; top: 15px; right: -30px; background: var(--accent); padding: 4px 35px; font-size: 11px; font-weight: 900; transform: rotate(45deg); }
-        .card h3 { font-size: 24px; font-weight: 900; margin-bottom: 10px; color: var(--accent); }
-        .price { font-size: 32px; font-weight: 900; margin: 15px 0; }
-        .price span { font-size: 16px; color: var(--text-muted); }
-        .perks { list-style: none; text-align: left; margin: 20px 0; color: var(--text-muted); font-size: 14px; }
-        .perks li { margin-bottom: 8px; padding-left: 20px; position: relative; }
-        .perks li::before { content: "✔"; color: var(--accent); position: absolute; left: 0; font-weight: bold; }
-        
-        .btn-buy {
-            width: 100%; padding: 14px; border: none; border-radius: 10px;
-            background: var(--accent); color: #fff; font-size: 16px; font-weight: 900;
-            cursor: pointer; transition: 0.3s; text-transform: uppercase;
-        }
-        .btn-buy:hover { background: var(--accent-hover); }
-
-        /* Модальное окно покупки */
-        .modal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 200;
-        }
-        .modal-content {
-            background: var(--card-bg); padding: 30px; border-radius: 16px; width: 90%; max-width: 420px;
-            border: 1px solid var(--accent); text-align: center;
-        }
-        .modal-content input {
-            width: 100%; padding: 12px; margin: 15px 0; border-radius: 8px;
-            border: 1px solid #333; background: #0e0e12; color: #fff; font-size: 16px;
-        }
-        .close-btn { margin-top: 10px; background: transparent; border: none; color: var(--text-muted); cursor: pointer; }
-
-        footer { text-align: center; padding: 30px; border-top: 1px solid #24242e; color: var(--text-muted); font-size: 14px; margin-top: 50px; }
+        body { background-color: var(--bg-main); color: var(--text-main); background-image: radial-gradient(circle at 15% 15%, rgba(255, 46, 81, 0.12) 0%, transparent 40%), radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.12) 0%, transparent 45%); min-height: 100vh; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 16px 6%; background: rgba(15, 16, 22, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.06); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; }
+        .logo span { color: var(--red-accent); }
+        nav { display: flex; gap: 26px; }
+        nav a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 700; transition: 0.2s; }
+        nav a:hover { color: #fff; }
+        .header-right { display: flex; align-items: center; gap: 14px; }
+        .ip-chip { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+        .btn-login { background: var(--red-accent); color: #fff; border: none; padding: 9px 22px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; }
+        .store-layout { max-width: 1380px; margin: 35px auto; padding: 0 4%; display: grid; grid-template-columns: 240px 1fr; gap: 30px; align-items: start; }
+        .sidebar { background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 14px; position: sticky; top: 85px; }
+        .cat-btn { width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: none; border-radius: 13px; background: transparent; color: var(--text-muted); font-size: 14px; font-weight: 800; cursor: pointer; text-align: left; margin-bottom: 6px; }
+        .cat-btn.active { background: var(--red-accent); color: #fff; box-shadow: 0 6px 20px rgba(255, 46, 81, 0.35); }
+        .items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; perspective: 1000px; }
+        .tilt-card { background: linear-gradient(180deg, #242838 0%, #171924 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 20px 18px; text-align: center; position: relative; transform-style: preserve-3d; transition: transform 0.12s ease-out; cursor: pointer; }
+        .corner { position: absolute; width: 14px; height: 14px; border-color: rgba(255,255,255,0.9); border-style: solid; opacity: 0; transition: 0.2s; z-index: 5; }
+        .tilt-card:hover .corner { opacity: 1; }
+        .c-tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; } .c-tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+        .c-bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; } .c-br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+        .char-stage { height: 185px; border-radius: 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; transform: translateZ(25px); }
+        .char-avatar { font-size: 84px; filter: drop-shadow(0 12px 18px rgba(0,0,0,0.65)); }
+        .key-bg-green { background: linear-gradient(180deg, #4ade80 0%, #15803d 100%); } .key-bg-orange { background: linear-gradient(180deg, #facc15 0%, #c2410c 100%); }
+        .key-bg-red { background: linear-gradient(180deg, #fb7185 0%, #be123c 100%); } .key-bg-blue { background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%); }
+        .key-bg-purple { background: linear-gradient(180deg, #c084fc 0%, #6b21a8 100%); }
+        .item-name { font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; }
+        .btn-card-buy { width: 100%; padding: 12px 14px; border: none; border-radius: 12px; background: var(--red-accent); color: #fff; font-size: 13px; font-weight: 900; text-transform: uppercase; cursor: pointer; }
+        .tokens-banner { grid-column: 1 / -1; background: linear-gradient(135deg, #161f1b 0%, #191c26 60%, #1e291b 100%); border: 1px solid rgba(132, 204, 22, 0.3); border-radius: 22px; padding: 28px 32px; display: grid; grid-template-columns: 220px 1fr; gap: 30px; align-items: center; }
+        .tokens-gem-box { height: 180px; border-radius: 18px; background: radial-gradient(circle, rgba(132, 204, 22, 0.3) 0%, rgba(15, 16, 22, 0.8) 80%); display: flex; align-items: center; justify-content: center; font-size: 78px; }
+        .tokens-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .tokens-count { font-size: 34px; font-weight: 900; } .tokens-bonus { color: var(--green-accent); font-size: 15px; font-weight: 800; margin-left: 8px; } .tokens-rub { font-size: 30px; font-weight: 900; }
+        input[type=range] { -webkit-appearance: none; width: 100%; height: 9px; border-radius: 5px; background: #2b3040; margin: 14px 0 20px; cursor: pointer; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--green-accent); border: 3px solid #fff; cursor: pointer; }
+        .btn-green { width: 100%; padding: 14px; border: none; border-radius: 12px; background: var(--green-accent); color: #0f1016; font-size: 15px; font-weight: 900; cursor: pointer; text-transform: uppercase; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 300; }
+        .modal-box { background: var(--bg-panel); padding: 28px; border-radius: 22px; width: 92%; max-width: 430px; border: 1px solid var(--red-accent); }
+        .modal-perks { list-style: none; margin: 12px 0 18px; color: var(--text-muted); font-size: 13px; }
+        .modal-perks li { margin-bottom: 6px; padding-left: 16px; position: relative; }
+        .modal-perks li::before { content: "✔"; color: var(--red-accent); position: absolute; left: 0; }
+        .modal-box input { width: 100%; padding: 13px; margin-bottom: 14px; border-radius: 12px; border: 1px solid #333; background: var(--bg-main); color: #fff; font-size: 15px; }
+        .btn-cancel { width: 100%; background: none; border: none; color: var(--text-muted); margin-top: 10px; cursor: pointer; font-weight: 700; }
+        footer { text-align: center; padding: 30px; color: var(--text-muted); font-size: 13px; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 40px; }
     </style>
 </head>
 <body>
-
 <header>
     <div class="logo">CROOPY<span>TIME</span></div>
-    <nav>
-        <a href="#shop">Донат</a>
-        <a href="#rules">Правила</a>
-        <a href="https://discord.com" target="_blank">Discord</a>
-    </nav>
+    <nav><a href="#" onclick="filterCategory('all', document.getElementById('cat-all'))">Главная</a><a href="#" onclick="filterCategory('cases', document.getElementById('cat-cases'))">Кейсы</a><a href="#" onclick="filterCategory('ranks', document.getElementById('cat-ranks'))">Привилегии</a></nav>
+    <div class="header-right"><button class="ip-chip" id="ip-btn" onclick="copyIP()">🎮 vanillacraft-mc.mcsh.gg</button><button class="btn-login" onclick="openItemModal('Пополнение баланса', 100, ['Мгновенное зачисление на счет CroopyTime'])">Войти</button></div>
 </header>
-
-<section class="hero">
-    <h1>Добро пожаловать на <span>CROOPYTIME</span></h1>
-    <p>Уникальная анархия и гриф без вайпов экономики. Заходи прямо сейчас и забирай бесплатный кейс!</p>
-    
-    <div class="ip-box" onclick="copyIP()">
-        <span class="ip-text" id="server-ip">mc.croopytime.fun</span>
-        <span class="copy-badge" id="copy-status">КОПИРОВАТЬ</span>
-    </div>
-    <div class="online-status" id="online-count">● Загрузка онлайна...</div>
-</section>
-
-<section class="shop" id="shop">
-    <h2 class="section-title">Привилегии CroopyTime</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>БАРОН</h3>
-            <div class="price">99 <span>₽ / навсегда</span></div>
-            <ul class="perks">
-                <li>Уникальный префикс [Барон]</li>
-                <li>Набор /kit baron</li>
-                <li>Доступ к /fly в хабе</li>
-                <li>3 точки дома (/sethome)</li>
-            </ul>
-            <button class="btn-buy" onclick="openModal('Барон', 99)">Купить</button>
+<div class="store-layout">
+    <aside class="sidebar">
+        <button class="cat-btn active" id="cat-all" onclick="filterCategory('all', this)">🔥 Все товары</button>
+        <button class="cat-btn" id="cat-ranks" onclick="filterCategory('ranks', this)">👑 Привилегии</button>
+<button class="cat-btn" id="cat-tokens" onclick="filterCategory('tokens', this)">💎 Валюта</button>
+        <button class="cat-btn" id="cat-cases" onclick="filterCategory('cases', this)">🗝️ Кейсы</button>
+        <button class="cat-btn" id="cat-services" onclick="filterCategory('services', this)">⚡ Услуги</button>
+    </aside>
+    <main class="items-grid" id="itemsGrid">
+<div class="tokens-banner" data-cat="tokens">
+            <div class="tokens-gem-box">💎</div>
+            <div>
+                <div style="font-size: 13px; font-weight: 800; color: var(--green-accent); margin-bottom: 6px;">❖ КУПИТЬ ТОКЕНЫ ❖</div>
+                <div class="tokens-top"><div><span class="tokens-count" id="t-count">100 000</span><span class="tokens-bonus" id="t-bonus">+5 000 ТК</span></div><div class="tokens-rub" id="t-rub">100 ₽</div></div>
+                <input type="range" id="t-slider" min="10000" max="500000" step="10000" value="100000" oninput="calcTokens()">
+                <button class="btn-green" id="t-btn" onclick="buyTokens()">Купить за 100 ₽ →</button>
+            </div>
         </div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Герцог', 2490, ['Максимальные права CroopyTime', 'Набор /kit gercog', 'Выдача доната другу /grant'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(255,107,0,0.45), transparent 75%);"><div class="char-avatar">👑</div></div><div class="item-name">ГЕРЦОГ</div><button class="btn-card-buy">Купить от 2490 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Князь', 1890, ['Все права Принц', 'Набор /kit knyaz', 'Вход на полный сервер'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(239,68,68,0.45), transparent 75%);"><div class="char-avatar">⚔️</div></div><div class="item-name">КНЯЗЬ</div><button class="btn-card-buy">Купить от 1890 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Принц', 1390, ['Все права Титан', 'Набор /kit princ', 'Режим бога /god'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(250,204,21,0.45), transparent 75%);"><div class="char-avatar">🤴</div></div><div class="item-name">ПРИНЦ</div><button class="btn-card-buy">Купить от 1390 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Титан', 990, ['Все права Элита', 'Набор /kit titan', 'Сохранение опыта'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(244,63,94,0.45), transparent 75%);"><div class="char-avatar">🛡️</div></div><div class="item-name">ТИТАН</div><button class="btn-card-buy">Купить от 990 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Элита', 749, ['Все права Глава', 'Набор /kit elite', 'Починка всего /repair all'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(232,121,249,0.45), transparent 75%);"><div class="char-avatar">🔮</div></div><div class="item-name">ЭЛИТА</div><button class="btn-card-buy">Купить от 749 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Глава', 549, ['Все права Сквид', 'Набор /kit glava', 'Просмотр инвентаря /invsee'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(251,146,60,0.45), transparent 75%);"><div class="char-avatar">📜</div></div><div class="item-name">ГЛАВА</div><button class="btn-card-buy">Купить от 549 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Сквид', 399, ['Все права Аспид', 'Набор /kit squid', 'Починка /repair'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(6,182,212,0.45), transparent 75%);"><div class="char-avatar">🦑</div></div><div class="item-name">СКВИД</div><button class="btn-card-buy">Купить от 399 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Аспид', 279, ['Все права Герой', 'Набор /kit aspid', 'Полет /fly в хабе'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(59,130,246,0.45), transparent 75%);"><div class="char-avatar">🐉</div></div><div class="item-name">АСПИД</div><button class="btn-card-buy">Купить от 279 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Герой', 179, ['Все права Страж', 'Набор /kit hero и /heal', 'Эндер-сундук /ec'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(34,197,94,0.45), transparent 75%);"><div class="char-avatar">🗡️</div></div><div class="item-name">ГЕРОЙ</div><button class="btn-card-buy">Купить от 179 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Страж', 99, ['Все права Барон', 'Набор /kit guard и /feed', 'Верстак /wb'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(163,230,53,0.45), transparent 75%);"><div class="char-avatar">🏹</div></div><div class="item-name">СТРАЖ</div><button class="btn-card-buy">Купить от 99 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Барон', 49, ['Префикс [Барон]', 'Набор /kit baron', '3 точки дома'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(56,189,248,0.45), transparent 75%);"><div class="char-avatar">🪓</div></div><div class="item-name">БАРОН</div><button class="btn-card-buy">Купить от 49 ₽ →</button></div>
+        <div class="tilt-card" data-cat="cases" onclick="openItemModal('Токен ключ', 29, ['Выпадает от 5 000 до 150 000 Токенов'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage key-bg-green"><div class="char-avatar">🗝️</div></div><div class="item-name">ТОКЕН КЛЮЧ</div><button class="btn-card-buy">Купить от 29 ₽ →</button></div>
+        <div class="tilt-card" data-cat="cases" onclick="openItemModal('Инструментальный ключ', 39, ['Топ-инструменты на Эффективность VI'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage key-bg-orange"><div class="char-avatar">⛏️</div></div><div class="item-name">ИНСТРУМЕНТАЛЬНЫЙ КЛЮЧ</div><button class="btn-card-buy">Купить от 39 ₽ →</button></div>
+        <div class="tilt-card" data-cat="cases" onclick="openItemModal('Оружейный ключ', 49, ['Редкое оружие и талисманы для PvP'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage key-bg-red"><div class="char-avatar">🗡️</div></div><div class="item-name">ОРУЖЕЙНЫЙ КЛЮЧ</div><button class="btn-card-buy">Купить от 49 ₽ →</button></div>
+        <div class="tilt-card" data-cat="cases" onclick="openItemModal('Броневой ключ', 59, ['Незеритовые сеты с уникальными чарами'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage key-bg-blue"><div
+class="char-avatar">🛡️</div></div><div class="item-name">БРОНЕВОЙ КЛЮЧ</div><button class="btn-card-buy">Купить от 59 ₽ →</button></div>
+        <div class="tilt-card" data-cat="cases" onclick="openItemModal('Донат-ключ', 99, ['Гарантированно выпадает привилегия от Барона до Герцога'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage key-bg-purple"><div class="char-avatar">🎁</div></div><div class="item-name">ДОНАТ-КЛЮЧ</div><button class="btn-card-buy">Купить от 99 ₽ →</button></div>
+        <div class="tilt-card" data-cat="services" onclick="openItemModal('Разбан аккаунта', 299, ['Мгновенное снятие бана на CroopyTime'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(255,46,81,0.45), transparent 75%);"><div class="char-avatar">🔓</div></div><div class="item-name">РАЗБАН</div><button class="btn-card-buy">Купить от 299 ₽ →</button></div>
+        <div class="tilt-card" data-cat="services" onclick="openItemModal('Размут в чате', 149, ['Снятие блокировки чата'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(59,130,246,0.45), transparent 75%);"><div class="char-avatar">🔊</div></div><div class="item-name">РАЗМУТ</div><button class="btn-card-buy">Купить от 149 ₽ →</button></div>
+    </main>
+</div>
+Используйте код с осторожностью.
+ТоварПерейти к оплатеОтмена
+© 2026 CroopyTime • IP: vanillacraft-mc.mcsh.gg • Не связано с Mojang AB.
 
-        <div class="card">
-            <div class="card-badge">ХИТ</div>
-            <h3>СТРАЖ</h3>
-            <div class="price">249 <span>₽ / навсегда</span></div>
-            <ul class="perks">
-                <li>Все права привилегии Барон</li>
-                <li>Набор /kit guard</li>
-                <li>Команда /heal и /feed</li>
-                <li>5 точек дома и 4 привата</li>
-            </ul>
-            <button class="btn-buy" onclick="openModal('Страж', 249)">Купить</button>
-        </div>
-
-        <div class="card">
-            <h3>ГЕРЦОГ</h3>
-            <div class="price">599 <span>₽ / навсегда</span></div>
-            <ul class="perks">
-                <li>Все права привилегии Страж</li>
-                <li>Набор /kit duke с броней</li>
-                <li>Сохранение инвентаря при смерти</li>
-                <li>Доступ к /enderchest и /wb</li>
-            </ul>
-            <button class="btn-buy" onclick="openModal('Герцог', 599)">Купить</button>
-        </div>
-
-        <div class="card">
-            <h3>КНЯЗЬ</h3>
-            <div class="price">1190 <span>₽ / навсегда</span></div>
-            <ul class="perks">
-                <li>Максимальные права сервера</li>
-                <li>Топовый набор /kit prince</li>
-                <li>Вход на заполненный сервер</li>
-                <li>Цветной ник в чате и табе</li>
-            </ul>
-            <button class="btn-buy" onclick="openModal('Князь', 1190)">Купить</button>
-        </div>
-    </div>
-</section>
-<!-- Модальное окно оформления -->
+const SERVER_IP = "vanillacraft-mc.mcsh.gg";
+function copyIP() { navigator.clipboard.writeText(SERVER_IP); const btn = document.getElementById("ip-btn"); btn.innerText = "✔ IP СКОПИРОВАН!"; setTimeout(() => { btn.innerText = "🎮 " + SERVER_IP; }, 2000); }
+document.querySelectorAll('.tilt-card').forEach(card => {
+card.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(); const rx = (((e.clientY - r.top) - r.height / 2) / (r.height / 2)) * -12; const ry = (((e.clientX - r.left) - r.width / 2) / (r.width / 2)) * 14; card.style.transform = rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03); });
+card.addEventListener('mouseleave', () => { card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)'; });
+});
+function filterCategory(cat, btnEl) {
+document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+if (btnEl) btnEl.classList.add('active');
+document.querySelectorAll('#itemsGrid > div').forEach(item => { item.style.display = (cat === 'all' || item.dataset.cat === cat) ? (item.classList.contains('tokens-banner') ? 'grid' : 'block') : 'none'; });
+}
+let tVal = 100000, tBonus = 5000, tRub = 100;
+function calcTokens() {
+tVal = parseInt(document.getElementById('t-slider').value); tRub = Math.round(tVal / 1000);
+tBonus = tVal >= 300000 ? Math.round(tVal * 0.15) : (tVal >= 100000 ? Math.round(tVal * 0.05) : 0);
+document.getElementById('t-count').innerText = tVal.toLocaleString('ru-RU');
+document.getElementById('t-bonus').innerText = tBonus > 0 ? +${tBonus.toLocaleString('ru-RU')} ТК : '';
+document.getElementById('t-rub').innerText = ${tRub} ₽; document.getElementById('t-btn').innerText = Купить за ${tRub} ₽ →;
+}
+function buyTokens() { openItemModal(${(tVal + tBonus).toLocaleString('ru-RU')} Токенов, tRub, [Основной пакет: ${tVal.toLocaleString('ru-RU')} ТК, Бонус: +${tBonus.toLocaleString('ru-RU')} ТК]); }
+let selItem = "", selPrice = 0;
+function openItemModal(name, price, perks) { selItem = name; selPrice = price; document.getElementById('mTitle').innerText = ${name} — ${price} ₽; document.getElementById('mPayBtn').innerText = Оплатить ${price} ₽ →; document.getElementById('mPerks').innerHTML = perks.map(p => <li>${p}</li>).join(''); document.getElementById('buyModal').style.display = 'flex'; }
+function closeModal() { document.getElementById('buyModal').style.display = 'none'; }
+function payNow() { const nick = document.getElementById('mNick').value.trim(); if (!nick) return alert("Введите ваш игровой ник!"); alert(Товар: ${selItem} (${selPrice} ₽)\nНик: ${nick}\n\nСледующий шаг: привяжем кассу для приема рублей!); closeModal(); }
+</main>
+</div>
 <div class="modal" id="buyModal">
-    <div class="modal-content">
-        <h3 id="modalTitle">Покупка привилегии</h3>
-        <p style="color: #9a9aa6; font-size: 14px; margin-top: 5px;">Введите ваш точный ник на CroopyTime</p>
-        <input type="text" id="playerNick" placeholder="Например: Steve_2026">
-        <button class="btn-buy" onclick="proceedPayment()">Перейти к оплате</button>
-        <button class="close-btn" onclick="closeModal()">Отмена</button>
+    <div class="modal-box">
+        <h3 id="mTitle">Товар</h3>
+        <ul class="modal-perks" id="mPerks"></ul>
+        <input type="text" id="mNick" placeholder="Введите ваш ник на CroopyTime">
+        <button class="btn-card-buy" id="mPayBtn" onclick="payNow()">Перейти к оплате</button>
+        <button class="btn-cancel" onclick="closeModal()">Отмена</button>
     </div>
 </div>
-
-<footer id="rules">
-    <p>© 2026 CroopyTime. Не является официальным продуктом Mojang.</p>
+<footer>
+    <p>© 2026 CroopyTime • IP: vanillacraft-mc.mcsh.gg • Не связано с Mojang AB.</p>
 </footer>
-
 <script>
-    const SERVER_IP = "mc.croopytime.fun"; // Замените на ваш реальный IP
-
+    const SERVER_IP = "vanillacraft-mc.mcsh.gg";
     function copyIP() {
         navigator.clipboard.writeText(SERVER_IP);
-        const badge = document.getElementById("copy-status");
-        badge.innerText = "СКОПИРОВАНО!";
-        badge.style.background = "#22c55e";
-        setTimeout(() => {
-            badge.innerText = "КОПИРОВАТЬ";
-            badge.style.background = "#ff6b00";
-        }, 2000);
+        const btn = document.getElementById("ip-btn");
+        btn.innerText = "✔ IP СКОПИРОВАН!";
+        setTimeout(() => { btn.innerText = "🎮 " + SERVER_IP; }, 2000);
     }
-
-    // Проверка реального онлайна через бесплатный API
-    fetch(https://mcsrvstat.us{SERVER_IP})
-        .then(res => res.json())
-        .then(data => {
-            const el = document.getElementById("online-count");
-            if (data.online) {
-                el.innerText = ● Онлайн: ${data.players.online} из ${data.players.max} игроков;
-            } else {
-                el.innerText = ● Сервер готов к запуску (IP: ${SERVER_IP});
-            }
-        })
-        .catch(() => {
-            document.getElementById("online-count").innerText = ● IP: ${SERVER_IP};
+    document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            const rx = (((e.clientY - r.top) - r.height / 2) / (r.height / 2)) * -12;
+            const ry = (((e.clientX - r.left) - r.width / 2) / (r.width / 2)) * 14;
+            card.style.transform = rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03);
         });
-
-    let selectedItem = "";
-    let selectedPrice = 0;
-
-    function openModal(item, price) {
-        selectedItem = item;
-        selectedPrice = price;
-        document.getElementById("modalTitle").innerText = ${item} — ${price} ₽;
-        document.getElementById("buyModal").style.display = "flex";
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+    });
+    function filterCategory(cat, btnEl) {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        document.querySelectorAll('#itemsGrid > div').forEach(item => {
+            item.style.display = (cat === 'all' || item.dataset.cat === cat) ? (item.classList.contains('tokens-banner') ? 'grid' : 'block') : 'none';
+        });
     }
+    let tVal = 100000, tBonus = 5000, tRub = 100;
+    function calcTokens() {
+        tVal = parseInt(document.getElementById('t-slider').value);
+        tRub = Math.round(tVal / 1000);
+        tBonus = tVal >= 300000 ? Math.round(tVal * 0.15) : (tVal >= 100000 ? Math.round(tVal * 0.05) : 0);
+        document.getElementById('t-count').innerText = tVal.toLocaleString('ru-RU');
+        document.getElementById('t-bonus').innerText = tBonus > 0 ? +${tBonus.toLocaleString('ru-RU')} ТК : '';
+        document.getElementById('t-rub').innerText = ${tRub} ₽;
+        document.getElementById('t-btn').innerText = Купить за ${tRub} ₽ →;
+    }
+    function buyTokens() {
+        openItemModal(${(tVal + tBonus).toLocaleString('ru-RU')} Токенов, tRub, [Основной пакет: ${tVal.toLocaleString('ru-RU')} ТК, Бонус: +${tBonus.toLocaleString('ru-RU')} ТК]);
+    }
+    let selItem = "", selPrice = 0;
+    function openItemModal(name, price, perks) {
+        selItem = name;
+        selPrice = price;
+        document.getElementById('mTitle').innerText = ${name} — ${price} ₽;
+        document.getElementById('mPayBtn').innerText = Оплатить ${price} ₽ →;
+        document.getElementById('mPerks').innerHTML = perks.map(p => <li>${p}</li>).join('');
+        document.getElementById('buyModal').style.display = 'flex';
+    }
+    function closeModal() {
+        document.getElementById('buyModal').style.display = 'none';
+    }
+    function payNow() {
+        const nick = document.getElementById('mNick').value.trim();
+        if (!nick) return alert("Введите ваш игровой ник!");
+        alert(Товар: ${selItem} (${selPrice} ₽)\nНик: ${nick}\n\nСледующий шаг: привяжем кассу для приема рублей!);
+        closeModal();
+    }
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CroopyTime — Официальный магазин сервера</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root { --bg-main: #0f1016; --bg-panel: #181a24; --bg-card: #1f2230; --red-accent: #ff2e51; --red-hover: #ff4766; --green-accent: #84cc16; --text-main: #ffffff; --text-muted: #8e93ab; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); background-image: radial-gradient(circle at 15% 15%, rgba(255, 46, 81, 0.12) 0%, transparent 40%), radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.12) 0%, transparent 45%); min-height: 100vh; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 16px 6%; background: rgba(15, 16, 22, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.06); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; }
+        .logo span { color: var(--red-accent); }
+        nav { display: flex; gap: 26px; }
+        nav a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 700; transition: 0.2s; }
+        nav a:hover { color: #fff; }
+        .header-right { display: flex; align-items: center; gap: 14px; }
+        .ip-chip { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+        .btn-login { background: var(--red-accent); color: #fff; border: none; padding: 9px 22px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; }
+        .store-layout { max-width: 1380px; margin: 35px auto; padding: 0 4%; display: grid; grid-template-columns: 240px 1fr; gap: 30px; align-items: start; }
+        .sidebar { background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 14px; position: sticky; top: 85px; }
+        .cat-btn { width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: none; border-radius: 13px; background: transparent; color: var(--text-muted); font-size: 14px; font-weight: 800; cursor: pointer; text-align: left; margin-bottom: 6px; }
+        .cat-btn.active { background: var(--red-accent); color: #fff; box-shadow: 0 6px 20px rgba(255, 46, 81, 0.35); }
+        .items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; perspective: 1000px; }
+        .tilt-card { background: linear-gradient(180deg, #242838 0%, #171924 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 20px 18px; text-align: center; position: relative; transform-style: preserve-3d; transition: transform 0.12s ease-out; cursor: pointer; }
+        .corner { position: absolute; width: 14px; height: 14px; border-color: rgba(255,255,255,0.9); border-style: solid; opacity: 0; transition: 0.2s; z-index: 5; }
+        .tilt-card:hover .corner { opacity: 1; }
+        .c-tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; } .c-tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+        .c-bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; } .c-br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+        .char-stage { height: 185px; border-radius: 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; transform: translateZ(25px); }
+        .char-avatar { font-size: 84px; filter: drop-shadow(0 12px 18px rgba(0,0,0,0.65)); }
+        .key-bg-green { background: linear-gradient(180deg, #4ade80 0%, #15803d 100%); } .key-bg-orange { background: linear-gradient(180deg, #facc15 0%, #c2410c 100%); }
+        .key-bg-red { background: linear-gradient(180deg, #fb7185 0%, #be123c 100%); } .key-bg-blue { background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%); }
+        .key-bg-purple { background: linear-gradient(180deg, #c084fc 0%, #6b21a8 100%); }
+        .item-name { font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; }
+        .btn-card-buy { width: 100%; padding: 12px 14px; border: none; border-radius: 12px; background: var(--red-accent); color: #fff; font-size: 13px; font-weight: 900; text-transform: uppercase; cursor: pointer; }
+        .tokens-banner { grid-column: 1 / -1; background: linear-gradient(135deg, #161f1b 0%, #191c26 60%, #1e291b 100%); border: 1px solid rgba(132, 204, 22, 0.3); border-radius: 22px; padding: 28px 32px; display: grid; grid-template-columns: 220px 1fr; gap: 30px; align-items: center; }
+        .tokens-gem-box { height: 180px; border-radius: 18px; background: radial-gradient(circle, rgba(132, 204, 22, 0.3) 0%, rgba(15, 16, 22, 0.8) 80%); display: flex; align-items: center; justify-content: center; font-size: 78px; }
+        .tokens-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .tokens-count { font-size: 34px; font-weight: 900; } .tokens-bonus { color: var(--green-accent); font-size: 15px; font-weight: 800; margin-left: 8px; } .tokens-rub { font-size: 30px; font-weight: 900; }
+        input[type=range] { -webkit-appearance: none; width: 100%; height: 9px; border-radius: 5px; background: #2b3040; margin: 14px 0 20px; cursor: pointer; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--green-accent); border: 3px solid #fff; cursor: pointer; }
+        .btn-green { width: 100%; padding: 14px; border: none; border-radius: 12px; background: var(--green-accent); color: #0f1016; font-size: 15px; font-weight: 900; cursor: pointer; text-transform: uppercase; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 300; }
+        .modal-box { background: var(--bg-panel); padding: 28px; border-radius: 22px; width: 92%; max-width: 430px; border: 1px solid var(--red-accent); }
+        .modal-perks { list-style: none; margin: 12px 0 18px; color: var(--text-muted); font-size: 13px; }
+        .modal-perks li { margin-bottom: 6px; padding-left: 16px; position: relative; }
+        .modal-perks li::before { content: "✔"; color: var(--red-accent); position: absolute; left: 0; }
+        .modal-box input { width: 100%; padding: 13px; margin-bottom: 14px; border-radius: 12px; border: 1px solid #333; background: var(--bg-main); color: #fff; font-size: 15px; }
+        .btn-cancel { width: 100%; background: none; border: none; color: var(--text-muted); margin-top: 10px; cursor: pointer; font-weight: 700; }
+        footer { text-align: center; padding: 30px; color: var(--text-muted); font-size: 13px; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 40px; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">CROOPY<span>TIME</span></div>
+    <nav><a href="#" onclick="filterCategory('all', document.getElementById('cat-all'))">Главная</a><a href="#" onclick="filterCategory('cases', document.getElementById('cat-cases'))">Кейсы</a><a href="#" onclick="filterCategory('ranks', document.getElementById('cat-ranks'))">Привилегии</a></nav>
+    <div class="header-right"><button class="ip-chip" id="ip-btn" onclick="copyIP()">🎮 vanillacraft-mc.mcsh.gg</button><button class="btn-login" onclick="openItemModal('Пополнение баланса', 100, ['Мгновенное зачисление на счет CroopyTime'])">Войти</button></div>
+</header>
+<div class="store-layout">
+    <aside class="sidebar">
+        <button class="cat-btn active" id="cat-all" onclick="filterCategory('all', this)">🔥 Все товары</button>
+        <button class="cat-btn" id="cat-ranks" onclick="filterCategory('ranks', this)">👑 Привилегии</button>
+<button class="cat-btn" id="cat-tokens" onclick="filterCategory('tokens', this)">💎 Валюта</button>
+        <button class="cat-btn" id="cat-cases" onclick="filterCategory('cases', this)">🗝️ Кейсы</button>
+        <button class="cat-btn" id="cat-services" onclick="filterCategory('services', this)">⚡ Услуги</button>
+    </aside>
+    <main class="items-grid" id="itemsGrid">
+<div class="tokens-banner" data-cat="tokens">
+            <div class="tokens-gem-box">💎</div>
+            <div>
+                <div style="font-size: 13px; font-weight: 800; color: var(--green-accent); margin-bottom: 6px;">❖ КУПИТЬ ТОКЕНЫ ❖</div>
+                <div class="tokens-top"><div><span class="tokens-count" id="t-count">100 000</span><span class="tokens-bonus" id="t-bonus">+5 000 ТК</span></div><div class="tokens-rub" id="t-rub">100 ₽</div></div>
+                <input type="range" id="t-slider" min="10000" max="500000" step="10000" value="100000" oninput="calcTokens()">
+                <button class="btn-green" id="t-btn" onclick="buyTokens()">Купить за 100 ₽ →</button>
+            </div>
+        </div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Герцог', 2490, ['Максимальные права CroopyTime', 'Набор /kit gercog', 'Выдача доната другу /grant'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(255,107,0,0.45), transparent 75%);"><div class="char-avatar">👑</div></div><div class="item-name">ГЕРЦОГ</div><button class="btn-card-buy">Купить от 2490 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Князь', 1890, ['Все права Принц', 'Набор /kit knyaz', 'Вход на полный сервер'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(239,68,68,0.45), transparent 75%);"><div class="char-avatar">⚔️</div></div><div class="item-name">КНЯЗЬ</div><button class="btn-card-buy">Купить от 1890 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Принц', 1390, ['Все права Титан', 'Набор /kit princ', 'Режим бога /god'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(250,204,21,0.45), transparent 75%);"><div class="char-avatar">🤴</div></div><div class="item-name">ПРИНЦ</div><button class="btn-card-buy">Купить от 1390 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Титан', 990, ['Все права Элита', 'Набор /kit titan', 'Сохранение опыта'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(244,63,94,0.45), transparent 75%);"><div class="char-avatar">🛡️</div></div><div class="item-name">ТИТАН</div><button class="btn-card-buy">Купить от 990 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Элита', 749, ['Все права Глава', 'Набор /kit elite', 'Починка всего /repair all'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(232,121,249,0.45), transparent 75%);"><div class="char-avatar">🔮</div></div><div class="item-name">ЭЛИТА</div><button class="btn-card-buy">Купить от 749 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Глава', 549, ['Все права Сквид', 'Набор /kit glava', 'Просмотр инвентаря /invsee'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(251,146,60,0.45), transparent 75%);"><div class="char-avatar">📜</div></div><div class="item-name">ГЛАВА</div><button class="btn-card-buy">Купить от 549 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Сквид', 399, ['Все права Аспид', 'Набор /kit squid', 'Починка /repair'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(6,182,212,0.45), transparent 75%);"><div class="char-avatar">🦑</div></div><div class="item-name">СКВИД</div><button class="btn-card-buy">Купить от 399 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Аспид', 279, ['Все права Герой', 'Набор /kit aspid', 'Полет /fly в хабе'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(59,130,246,0.45), transparent 75%);"><div class="char-avatar">🐉</div></div><div class="item-name">АСПИД</div><button class="btn-card-buy">Купить от 279 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Герой', 179, ['Все права Страж', 'Набор /kit hero и /heal', 'Эндер-сундук /ec'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(34,197,94,0.45), transparent 75%);"><div class="char-avatar">🗡️</div></div><div class="item-name">ГЕРОЙ</div><button class="btn-card-buy">Купить от 179 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Страж', 99, ['Все права Барон', 'Набор /kit guard и /feed', 'Верстак /wb'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(163,230,53,0.45), transparent 75%);"><div class="char-avatar">🏹</div></div><div class="item-name">СТРАЖ</div><button class="btn-card-buy">Купить от 99 ₽ →</button></div>
+        <div class="tilt-card" data-cat="ranks" onclick="openItemModal('Барон', 49, ['Префикс [Барон]', 'Набор /kit baron', '3 точки дома'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(56,189,248,0.45), transparent 75%);"><div class="char-avatar">🪓</div></div><div class="item-name">БАРОН</div><button class="btn-card-buy">Купить от 49 ₽ →</button></div>
+        <div class="tilt-card" data-cat="cases" onclick="openItemModal('Токен ключ', 29, ['Выпадает от 5 000 до 150 000 Токенов'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage key-bg-green"><div class="char-avatar">🗝️</div></div><div class="item-name">ТОКЕН КЛЮЧ</div><button class="btn-card-buy">Купить от 29 ₽ →</button></div>
+        <div class="tilt-card" data-cat="cases" onclick="openItemModal('Инструментальный ключ', 39, ['Топ-инструменты на Эффективность VI'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage key-bg-orange"><div class="char-avatar">⛏️</div></div><div class="item-name">ИНСТРУМЕНТАЛЬНЫЙ КЛЮЧ</div><button class="btn-card-buy">Купить от 39 ₽ →</button></div>
+        <div class="tilt-card" data-cat="cases" onclick="openItemModal('Оружейный ключ', 49, ['Редкое оружие и талисманы для PvP'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage key-bg-red"><div class="char-avatar">🗡️</div></div><div class="item-name">ОРУЖЕЙНЫЙ КЛЮЧ</div><button class="btn-card-buy">Купить от 49 ₽ →</button></div>
+        <div class="tilt-card" data-cat="cases" onclick="openItemModal('Броневой ключ', 59, ['Незеритовые сеты с уникальными чарами'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage key-bg-blue"><div
+class="char-avatar">🛡️</div></div><div class="item-name">БРОНЕВОЙ КЛЮЧ</div><button class="btn-card-buy">Купить от 59 ₽ →</button></div>
+        <div class="tilt-card" data-cat="cases" onclick="openItemModal('Донат-ключ', 99, ['Гарантированно выпадает привилегия от Барона до Герцога'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage key-bg-purple"><div class="char-avatar">🎁</div></div><div class="item-name">ДОНАТ-КЛЮЧ</div><button class="btn-card-buy">Купить от 99 ₽ →</button></div>
+        <div class="tilt-card" data-cat="services" onclick="openItemModal('Разбан аккаунта', 299, ['Мгновенное снятие бана на CroopyTime'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(255,46,81,0.45), transparent 75%);"><div class="char-avatar">🔓</div></div><div class="item-name">РАЗБАН</div><button class="btn-card-buy">Купить от 299 ₽ →</button></div>
+        <div class="tilt-card" data-cat="services" onclick="openItemModal('Размут в чате', 149, ['Снятие блокировки чата'])"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="char-stage" style="background: radial-gradient(circle, rgba(59,130,246,0.45), transparent 75%);"><div class="char-avatar">🔊</div></div><div class="item-name">РАЗМУТ</div><button class="btn-card-buy">Купить от 149 ₽ →</button></div>
+    </main>
+</div>
+Используйте код с осторожностью.
+ТоварПерейти к оплатеОтмена
+© 2026 CroopyTime • IP: vanillacraft-mc.mcsh.gg • Не связано с Mojang AB.
+
+const SERVER_IP = "vanillacraft-mc.mcsh.gg";
+function copyIP() { navigator.clipboard.writeText(SERVER_IP); const btn = document.getElementById("ip-btn"); btn.innerText = "✔ IP СКОПИРОВАН!"; setTimeout(() => { btn.innerText = "🎮 " + SERVER_IP; }, 2000); }
+document.querySelectorAll('.tilt-card').forEach(card => {
+card.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(); const rx = (((e.clientY - r.top) - r.height / 2) / (r.height / 2)) * -12; const ry = (((e.clientX - r.left) - r.width / 2) / (r.width / 2)) * 14; card.style.transform = rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03); });
+card.addEventListener('mouseleave', () => { card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)'; });
+});
+function filterCategory(cat, btnEl) {
+document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+if (btnEl) btnEl.classList.add('active');
+document.querySelectorAll('#itemsGrid > div').forEach(item => { item.style.display = (cat === 'all' || item.dataset.cat === cat) ? (item.classList.contains('tokens-banner') ? 'grid' : 'block') : 'none'; });
+}
+let tVal = 100000, tBonus = 5000, tRub = 100;
+function calcTokens() {
+tVal = parseInt(document.getElementById('t-slider').value); tRub = Math.round(tVal / 1000);
+tBonus = tVal >= 300000 ? Math.round(tVal * 0.15) : (tVal >= 100000 ? Math.round(tVal * 0.05) : 0);
+document.getElementById('t-count').innerText = tVal.toLocaleString('ru-RU');
+document.getElementById('t-bonus').innerText = tBonus > 0 ? +${tBonus.toLocaleString('ru-RU')} ТК : '';
+document.getElementById('t-rub').innerText = ${tRub} ₽; document.getElementById('t-btn').innerText = Купить за ${tRub} ₽ →;
+}
+function buyTokens() { openItemModal(${(tVal + tBonus).toLocaleString('ru-RU')} Токенов, tRub, [Основной пакет: ${tVal.toLocaleString('ru-RU')} ТК, Бонус: +${tBonus.toLocaleString('ru-RU')} ТК]); }
+let selItem = "", selPrice = 0;
+function openItemModal(name, price, perks) { selItem = name; selPrice = price; document.getElementById('mTitle').innerText = ${name} — ${price} ₽; document.getElementById('mPayBtn').innerText = Оплатить ${price} ₽ →; document.getElementById('mPerks').innerHTML = perks.map(p => <li>${p}</li>).join(''); document.getElementById('buyModal').style.display = 'flex'; }
+function closeModal() { document.getElementById('buyModal').style.display = 'none'; }
+function payNow() { const nick = document.getElementById('mNick').value.trim(); if (!nick) return alert("Введите ваш игровой ник!"); alert(Товар: ${selItem} (${selPrice} ₽)\nНик: ${nick}\n\nСледующий шаг: привяжем кассу для приема рублей!); closeModal(); }
+</main>
+</div>
+<div class="modal" id="buyModal">
+    <div class="modal-box">
+        <h3 id="mTitle">Товар</h3>
+        <ul class="modal-perks" id="mPerks"></ul>
+        <input type="text" id="mNick" placeholder="Введите ваш ник на CroopyTime">
+        <button class="btn-card-buy" id="mPayBtn" onclick="payNow()">Перейти к оплате</button>
+        <button class="btn-cancel" onclick="closeModal()">Отмена</button>
+    </div>
+</div>
+<footer>
+    <p>© 2026 CroopyTime • IP: vanillacraft-mc.mcsh.gg • Не связано с Mojang AB.</p>
+</footer>
+<script>
+    const SERVER_IP = "vanillacraft-mc.mcsh.gg";
+    function copyIP() {
+        navigator.clipboard.writeText(SERVER_IP);
+        const btn = document.getElementById("ip-btn");
+        btn.innerText = "✔ IP СКОПИРОВАН!";
+        setTimeout(() => { btn.innerText = "🎮 " + SERVER_IP; }, 2000);
+    }
+    document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            const rx = (((e.clientY - r.top) - r.height / 2) / (r.height / 2)) * -12;
+            const ry = (((e.clientX - r.left) - r.width / 2) / (r.width / 2)) * 14;
+            card.style.transform = rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03);
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+    });
+    function filterCategory(cat, btnEl) {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        document.querySelectorAll('#itemsGrid > div').forEach(item => {
+            item.style.display = (cat === 'all' || item.dataset.cat === cat) ? (item.classList.contains('tokens-banner') ? 'grid' : 'block') : 'none';
+        });
+    }
+    let tVal = 100000, tBonus = 5000, tRub = 100;
+    function calcTokens() {
+        tVal = parseInt(document.getElementById('t-slider').value);
+        tRub = Math.round(tVal / 1000);
+        tBonus = tVal >= 300000 ? Math.round(tVal * 0.15) : (tVal >= 100000 ? Math.round(tVal * 0.05) : 0);
+        document.getElementById('t-count').innerText = tVal.toLocaleString('ru-RU');
+        document.getElementById('t-bonus').innerText = tBonus > 0 ? +${tBonus.toLocaleString('ru-RU')} ТК : '';
+        document.getElementById('t-rub').innerText = ${tRub} ₽;
+        document.getElementById('t-btn').innerText = Купить за ${tRub} ₽ →;
+    }
+    function buyTokens() {
+        openItemModal(${(tVal + tBonus).toLocaleString('ru-RU')} Токенов, tRub, [Основной пакет: ${tVal.toLocaleString('ru-RU')} ТК, Бонус: +${tBonus.toLocaleString('ru-RU')} ТК]);
+    }
+    let selItem = "", selPrice = 0;
+    function openItemModal(name, price, perks) {
+        selItem = name;
+        selPrice = price;
+        document.getElementById('mTitle').innerText = ${name} — ${price} ₽;
+        document.getElementById('mPayBtn').innerText = Оплатить ${price} ₽ →;
+        document.getElementById('mPerks').innerHTML = perks.map(p => <li>${p}</li>).join('');
+        document.getElementById('buyModal').style.display = 'flex';
+    }
+    function closeModal() {
+        document.getElementById('buyModal').style.display = 'none';
+    }
+    function payNow() {
+        const nick = document.getElementById('mNick').value.trim();
+        if (!nick) return alert("Введите ваш игровой ник!");
+        alert(Товар: ${selItem} (${selPrice} ₽)\nНик: ${nick}\n\nСледующий шаг: привяжем кассу для приема рублей!);
+        closeModal();
+    }
+</script>
+</body>
+</html>
